@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Masajes E&E · Reservá tu turno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
+  <script defer src="reserva.js"></script>
+</head>
+
+<body>
+  <div class="blob blob-top"></div>
+  <div class="blob blob-bottom"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo">Masajes<b>E&E</b></div>
+      <a class="tel" href="tel:+542974622003">297 462-2003</a>
+      <a class="ig" href="https://www.instagram.com/masajes_e_y_e" target="_blank" rel="noopener"
+        aria-label="@Masaje_e_y_e">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle class="punto" cx="17.5" cy="6.5" r="1.5" />
+        </svg>
+      </a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Reservá tu turno</h1>
+        <ul class="checks">
+          <li><i>✓</i>Descontracturantes</li>
+          <li><i>✓</i>Relajantes</li>
+          <li><i>✓</i>Deportivos</li>
+        </ul>
+        <a class="cta" href="#reservar">Elegir mi masaje</a>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <ellipse cx="82" cy="104" rx="30" ry="17" fill="#3a2f2b" transform="rotate(-12 82 104)" />
+          <ellipse cx="124" cy="134" rx="24" ry="14" fill="#2b2320" transform="rotate(-8 124 134)" />
+          <ellipse cx="76" cy="98" rx="10" ry="4" fill="#fff" opacity=".18" />
+          <g transform="translate(138 62)" fill="#fffaf0">
+            <ellipse rx="10" ry="22" transform="rotate(0)" />
+            <ellipse rx="10" ry="22" transform="rotate(72)" />
+            <ellipse rx="10" ry="22" transform="rotate(144)" />
+            <ellipse rx="10" ry="22" transform="rotate(216)" />
+            <ellipse rx="10" ry="22" transform="rotate(288)" />
+            <circle r="7" fill="#f2c94c" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <main id="reservar">
+      <section class="panel" id="turno" hidden aria-live="polite"></section>
+
+      <section class="panel">
+        <h2>1. Elegí tu masaje</h2>
+        <p class="err" id="error" role="alert"></p>
+        <div class="svcs" id="svcs"></div>
+      </section>
+
+      <section class="panel" id="cal" hidden>
+        <h2>2. Elegí día y horario</h2>
+        <p class="sub">Los horarios tachados ya están ocupados.</p>
+        <div class="pick">
+          <div>
+            <div class="mh"><button class="nav" id="prev" aria-label="Mes anterior">‹</button><span
+                id="mes"></span><button class="nav" id="next" aria-label="Mes siguiente">›</button></div>
+            <div class="dias" id="dias"></div>
+          </div>
+          <div class="slots" id="slots">
+            <p class="sub">Elegí un día para ver los horarios libres.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="datos" hidden>
+        <h2>3. Tus datos</h2>
+        <div class="resumen" id="resumen"></div>
+        <form id="f">
+          <label>Nombre y apellido<input name="n" required autocomplete="name"></label>
+          <div class="row">
+            <label>Teléfono<input name="t" type="tel" required pattern="[0-9 +\-]{8,}" autocomplete="tel"
+                title="Solo números, mínimo 8 dígitos"></label>
+            <label>Correo<input name="e" type="email" required autocomplete="email"></label>
+          </div>
+          <div id="captcha"></div>
+          <button class="cta" type="submit">Confirmar turno</button>
+        </form>
+        <div id="ok" hidden></div>
+      </section>
+    </main>
+  </div>
+  <footer> Podés cancelar o cambiar tu turno hasta 12hs antes <a href="gestion.html">Acceso del equipo</a></footer>
+</body>
+
+</html>1

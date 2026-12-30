@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Masajes E&E · Gestión de turnos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="gestion.js"></script>
+</head>
+
+<body>
+  <div class="blob blob-top"></div>
+  <div class="wrap">
+    <header><a class="logo" href="index.html" style="color:inherit;text-decoration:none">Masajes<b>E&amp;E</b></a><nav aria-label="Secciones"></nav></header>
+    <p class="err" id="error" role="alert"></p>
+    <form class="panel" id="login" hidden>
+      <h2>Ingreso del equipo</h2>
+      <label>Correo<input name="email" type="email" required autocomplete="username"></label>
+      <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="cta">Ingresar</button>
+    </form>
+    <main id="app"></main>
+  </div>
+  
+</body>
+</html>
