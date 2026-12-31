@@ -104,7 +104,7 @@ header {
 }
 
 .tel {
-  margin-right: 10px;
+  margin-right: 5px;
   background: var(--cocoa);
   color: var(--on);
   border-radius: 99px;
